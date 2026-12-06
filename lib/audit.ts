@@ -7,7 +7,7 @@ import { createServiceClient } from "./supabase/service";
  */
 export async function logAudit(entry: {
   actorId: string;
-  businessId: string;
+  businessId?: string | null;
   action: string;
   entity?: string;
   entityId?: string;
@@ -18,7 +18,7 @@ export async function logAudit(entry: {
   if (!service) return;
   const { error } = await service.from("audit_log").insert({
     actor_id: entry.actorId,
-    business_id: entry.businessId,
+    business_id: entry.businessId || null,
     action: entry.action,
     entity: entry.entity ?? null,
     entity_id: entry.entityId ?? null,

@@ -1145,3 +1145,102 @@ textarea {
     padding: 22px 14px 48px;
   }
 }
+
+/* ================= ניהול מערכת ================= */
+.dash-main-wide {
+  max-width: 1280px;
+}
+.support-banner {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  background: #fff3cd;
+  border-bottom: 1px solid #e6cf8a;
+  color: #5c4a05;
+  font-size: 0.92rem;
+}
+.support-banner .btn {
+  min-height: 34px;
+  padding: 4px 14px;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.filters input {
+  flex: 1 1 260px;
+}
+.filters select {
+  width: auto;
+  min-width: 150px;
+}
+.table-wrap {
+  overflow-x: auto;
+  padding: 0;
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.data-table th {
+  text-align: start;
+  padding: 12px 14px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.data-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.data-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.data-table .badge {
+  margin-inline-start: 8px;
+}
+.audit-detail {
+  max-width: 340px;
+  overflow-wrap: anywhere;
+  font-size: 0.8rem;
+}
+.status-select {
+  width: auto;
+  min-height: 34px;
+  padding: 4px 10px;
+  font-weight: 600;
+}
+.status-active {
+  color: #1e5a2c;
+  background: #e8f4ea;
+}
+.status-frozen {
+  color: #1d4e89;
+  background: #e5eefa;
+}
+.status-suspended {
+  color: #8c1d18;
+  background: #fdecea;
+}
+.danger-zone {
+  border-color: #efc4c0;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { loginAction } from "@/lib/actions/auth";
+import { safeNextPath } from "@/lib/slug";
 import { ActionForm, Field, SubmitButton } from "@/components/admin/Form";
 
 const ERRORS: Record<string, string> = {
@@ -12,20 +13,28 @@ const ERRORS: Record<string, string> = {
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; next?: string; reauth?: string }>;
 }) {
-  const { error } = await searchParams;
+  const { error, next, reauth } = await searchParams;
+  const safeNext = safeNextPath(next);
 
   return (
     <main className="auth-page">
       <div className="auth-card">
         <h1>כניסה לניהול התפריט</h1>
+        {reauth && !error && (
+          <p className="auth-sub">מטעמי אבטחה יש להזדהות מחדש בלשונית הזו.</p>
+        )}
+        {safeNext && !reauth && !error && (
+          <p className="auth-sub">יש להזדהות כדי להמשיך לעמוד המבוקש.</p>
+        )}
         {error && ERRORS[error] && (
           <p className="form-msg form-msg-error" role="alert">
             {ERRORS[error]}
           </p>
         )}
         <ActionForm action={loginAction}>
+          {safeNext && <input type="hidden" name="next" value={safeNext} />}
           <Field label="דוא״ל" name="email">
             <input
               id="email"
