@@ -1,3 +1,4 @@
+import { ImageInput } from "@/components/dashboard/ImageInput";
 import { requireBusiness } from "@/lib/auth";
 import { loadHours } from "@/lib/dashboard-data";
 import { updateSettingsAction } from "@/lib/actions/settings";
@@ -46,7 +47,7 @@ export default async function SettingsPage() {
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={b.logo_url} alt="הלוגו הנוכחי" className="image-preview image-preview-logo" />
               )}
-              <input id="logo" name="logo" type="file" accept="image/jpeg,image/png,image/webp" />
+              <ImageInput id="logo" name="logo" />
               {b.logo_url && (
                 <label className="check">
                   <input type="checkbox" name="remove_logo" />
@@ -60,7 +61,7 @@ export default async function SettingsPage() {
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={b.cover_url} alt="תמונת ה-Cover הנוכחית" className="image-preview" />
               )}
-              <input id="cover" name="cover" type="file" accept="image/jpeg,image/png,image/webp" />
+              <ImageInput id="cover" name="cover" />
               {b.cover_url && (
                 <label className="check">
                   <input type="checkbox" name="remove_cover" />

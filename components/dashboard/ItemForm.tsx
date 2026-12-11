@@ -1,5 +1,6 @@
 "use client";
 
+import { ImageInput } from "./ImageInput";
 import Link from "next/link";
 import { useActionState, useState } from "react";
 import { saveItemAction } from "@/lib/actions/items";
@@ -36,19 +37,6 @@ export function ItemForm({
     {} as FormState,
   );
   const [preview, setPreview] = useState<string | null>(initial.imageUrl);
-  const [fileError, setFileError] = useState<string | null>(null);
-
-  function onFile(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0];
-    setFileError(null);
-    if (!file) return;
-    if (file.size > 5 * 1024 * 1024) {
-      setFileError("התמונה גדולה מ-5MB");
-      e.target.value = "";
-      return;
-    }
-    setPreview(URL.createObjectURL(file));
-  }
 
   return (
     <form action={formAction} className="item-form card">
@@ -113,9 +101,8 @@ export function ItemForm({
           // eslint-disable-next-line @next/next/no-img-element
           <img src={preview} alt="תצוגה מקדימה של התמונה" className="image-preview" />
         )}
-        <input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp" onChange={onFile} />
+        <ImageInput id="image" name="image" onPreview={setPreview} />
         <p className="field-hint">JPG, PNG או WebP, עד 5MB. התמונה מקטנת ומותאמת אוטומטית.</p>
-        {fileError && <p className="form-msg form-msg-error" role="alert">{fileError}</p>}
         {initial.imageUrl && (
           <label className="check">
             <input type="checkbox" name="removeImage" />

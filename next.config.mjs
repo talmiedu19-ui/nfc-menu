@@ -31,6 +31,8 @@ const privateHeaders = [
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // ברירת המחדל היא 1MB. ב-Vercel התקרה של בקשה היא 4.5MB, והדפדפן מקטין תמונות מראש.
+  experimental: { serverActions: { bodySizeLimit: "4mb" } },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
